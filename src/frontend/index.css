@@ -1,0 +1,261 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Tamil font support */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* CareerPath AI — Deep Teal + Amber Accent on Near-White */
+    --background: 0.98 0.004 240;
+    --foreground: 0.12 0.02 255;
+    --card: 1 0 0;
+    --card-foreground: 0.12 0.02 255;
+    --popover: 1 0 0;
+    --popover-foreground: 0.12 0.02 255;
+
+    /* Primary: Deep teal-indigo */
+    --primary: 0.28 0.09 255;
+    --primary-foreground: 0.98 0 0;
+
+    /* Secondary: Soft slate */
+    --secondary: 0.94 0.015 255;
+    --secondary-foreground: 0.28 0.09 255;
+
+    --muted: 0.93 0.012 240;
+    --muted-foreground: 0.45 0.02 255;
+
+    /* Accent: Electric teal */
+    --accent: 0.58 0.18 195;
+    --accent-foreground: 0.98 0 0;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    --border: 0.88 0.015 255;
+    --input: 0.88 0.015 255;
+    --ring: 0.45 0.12 255;
+
+    /* Success: Emerald green */
+    --success: 0.58 0.17 145;
+    --success-foreground: 0.98 0 0;
+
+    /* Warning: Warm amber */
+    --warning: 0.72 0.18 70;
+    --warning-foreground: 0.15 0.03 60;
+
+    /* Chart colors */
+    --chart-1: 0.58 0.18 195;
+    --chart-2: 0.55 0.22 145;
+    --chart-3: 0.70 0.18 85;
+    --chart-4: 0.52 0.22 300;
+    --chart-5: 0.60 0.20 30;
+
+    /* Sidebar */
+    --sidebar: 0.15 0.05 255;
+    --sidebar-foreground: 0.90 0.01 240;
+    --sidebar-primary: 0.58 0.18 195;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.22 0.07 255;
+    --sidebar-accent-foreground: 0.90 0.01 240;
+    --sidebar-border: 0.25 0.06 255;
+    --sidebar-ring: 0.58 0.18 195;
+
+    /* Custom app tokens */
+    --hero-gradient-start: 0.14 0.06 260;
+    --hero-gradient-end: 0.10 0.04 250;
+    --glow-teal: 0.62 0.20 195;
+    --glow-amber: 0.76 0.18 65;
+
+    /* Match bar colors */
+    --match-high: 0.58 0.17 145;
+    --match-medium: 0.72 0.18 70;
+    --match-low: 0.65 0.20 35;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Sora', 'Outfit', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Bricolage Grotesque', 'Fraunces', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Glassmorphism card effect */
+  .glass-card {
+    background: oklch(1 0 0 / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid oklch(0.88 0.015 255 / 0.6);
+  }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--hero-gradient-start) / 0.95) 0%,
+      oklch(0.12 0.06 220 / 0.90) 50%,
+      oklch(var(--hero-gradient-end) / 0.95) 100%
+    );
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    opacity: 0.04;
+    pointer-events: none;
+  }
+
+  /* Glow effect */
+  .glow-teal {
+    box-shadow: 0 0 30px oklch(var(--glow-teal) / 0.25), 0 0 60px oklch(var(--glow-teal) / 0.10);
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 25px oklch(var(--primary) / 0.20);
+  }
+
+  /* Answer option selected state */
+  .option-selected {
+    background: oklch(var(--primary) / 0.08);
+    border-color: oklch(var(--primary));
+    box-shadow: 0 0 0 3px oklch(var(--primary) / 0.15);
+  }
+
+  /* Progress bar gradient */
+  .progress-gradient {
+    background: linear-gradient(90deg, oklch(0.28 0.09 255), oklch(0.58 0.18 195));
+  }
+
+  /* Career card hover */
+  .career-card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .career-card-hover:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px oklch(var(--primary) / 0.12), 0 4px 12px oklch(0 0 0 / 0.08);
+  }
+
+  /* Match percentage bar colors */
+  .match-high { background: oklch(var(--match-high)); }
+  .match-medium { background: oklch(var(--match-medium)); }
+  .match-low { background: oklch(var(--match-low)); }
+
+  /* Login page background */
+  .login-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(0.12 0.06 260) 0%,
+      oklch(0.10 0.08 230) 35%,
+      oklch(0.08 0.06 195) 65%,
+      oklch(0.12 0.07 255) 100%
+    );
+  }
+
+  /* Tamil font helper */
+  .font-tamil {
+    font-family: 'Noto Sans Tamil', 'Sora', ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+/* Animated gradient for hero section */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-spin-slow {
+  animation: spin-slow 20s linear infinite;
+}
+
+/* Step wizard connector line */
+.step-connector {
+  flex: 1;
+  height: 2px;
+  background: oklch(var(--border));
+  position: relative;
+  overflow: hidden;
+}
+
+.step-connector.completed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, oklch(var(--primary)), oklch(var(--accent)));
+}
+
+/* ── Print styles for Resume Builder ── */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  header,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  #resume-preview {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 2rem !important;
+    break-inside: avoid;
+  }
+
+  .lg\:sticky {
+    position: static !important;
+  }
+}
